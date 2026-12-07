@@ -105,6 +105,18 @@ figcaption{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-tran
 .contact a.big{font-family:var(--display);font-size:clamp(30px,5vw,52px);text-decoration:none;display:block;border-bottom:2px solid #3b4d52;padding:14px 0}
 .contact a.big:hover{color:var(--flag)}
 .contact .btn{background:var(--flag);border-color:var(--flag);color:var(--ink);margin-top:26px}
+
+.intake{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--flag);padding:26px;margin-top:34px;max-width:760px}
+.intake h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:26px;margin:0 0 4px}
+.intake .sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.intake label{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 6px}
+.intake input[type=text],.intake input[type=tel],.intake input[type=email],.intake textarea{width:100%;font:17px Georgia,serif;padding:11px;border:2px solid var(--ink);background:#fff;color:var(--ink);box-sizing:border-box}
+.intake .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.intake .opts label{display:inline-block;font-family:Georgia,serif;font-size:16px;text-transform:none;letter-spacing:0;margin:4px 18px 4px 0}
+.intake button{background:var(--flag);border:2px solid var(--flag);color:var(--ink);font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:18px;padding:14px 28px;margin-top:22px;cursor:pointer}
+.intake button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.intake .note{font-size:13.5px;color:var(--muted);margin-top:14px}
+@media(max-width:700px){.intake .row{grid-template-columns:1fr}}
 footer{padding:28px 0 40px;font-size:13.5px;color:var(--muted);line-height:1.5}
 footer .wrap{max-width:900px}
 @media(max-width:860px){
@@ -303,6 +315,23 @@ footer .wrap{max-width:900px}
   <a class="big" href="tel:+12082786043">208-278-6043</a>
   <a class="big" id="em1" href="#">Email Sam</a>
   <a class="btn" id="em2" href="#">Email me your address</a>
+<form class="intake" id="intake" onsubmit="return false">
+  <h3>Start a feasibility review</h3>
+  <p class="sub">Takes about two minutes. I will contact you to set up a site visit.</p>
+  <label for="f_name">Your name</label><input type="text" id="f_name" required>
+  <div class="row"><div><label for="f_phone">Phone</label><input type="tel" id="f_phone" required></div><div><label for="f_mail">Email</label><input type="email" id="f_mail" required></div></div>
+  <label for="f_addr">Property address or parcel number</label><input type="text" id="f_addr" required>
+  <label>Is this where you live?</label>
+  <div class="opts"><label><input type="radio" name="f_live" value="Yes, I live there"> Yes, I live there</label><label><input type="radio" name="f_live" value="No, it is a different address"> No, it is a different address</label></div>
+  <label for="f_goal">What do you want to accomplish?</label><textarea id="f_goal" rows="3" placeholder="Add an ADU, split the lot, subdivide, build, expand a basement..."></textarea>
+  <label for="f_learned">What have you already learned or been told?</label><textarea id="f_learned" rows="3"></textarea>
+  <label>Do you have any of these?</label>
+  <div class="opts"><label><input type="checkbox" name="f_doc" value="Architect plans"> Architect plans</label><label><input type="checkbox" name="f_doc" value="Survey"> Survey</label><label><input type="checkbox" name="f_doc" value="Plat"> Plat</label><label><input type="checkbox" name="f_doc" value="CC&Rs"> CC&amp;Rs</label><label><input type="checkbox" name="f_doc" value="Other documents"> Other</label></div>
+  <label>Best time to meet</label>
+  <div class="opts"><label><input type="radio" name="f_time" value="Morning"> Morning</label><label><input type="radio" name="f_time" value="Noon"> Noon</label><label><input type="radio" name="f_time" value="Evening"> Evening</label></div>
+  <button type="submit" id="f_send">Send my request</button>
+  <p class="note">This opens an email addressed to me with your answers filled in. Attach any documents to that email before you send it. General information only, not legal advice.</p>
+</form>
 </div>
 </section>
 </main>
@@ -333,4 +362,5 @@ a.addEventListener('input',ac);ac();
 
 
 <script>(function(){var u=["i","d","a","h","o","c","r","e"].join("").replace(/^idaho.*$/,"idahocre");var m=u+String.fromCharCode(64)+"gmail"+String.fromCharCode(46)+"com";var sub="?subject=Property%20feasibility%20question";var a=document.getElementById("em1"),b=document.getElementById("em2");if(a){a.href="mailto:"+m+sub;a.textContent=m;}if(b){b.href="mailto:"+m+sub+"&body="+encodeURIComponent("Property address:\nWhat I want to do:\nPhone:\n");}})();</script>
+<script>(function(){var f=document.getElementById("intake");if(!f)return;var u="idahocre"+String.fromCharCode(64)+"gmail"+String.fromCharCode(46)+"com";function v(i){return (document.getElementById(i).value||"").trim()}function r(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:""}f.addEventListener("submit",function(e){e.preventDefault();var docs=[].slice.call(f.querySelectorAll('input[name="f_doc"]:checked')).map(function(x){return x.value}).join(", ");var body="Name: "+v("f_name")+"\nPhone: "+v("f_phone")+"\nEmail: "+v("f_mail")+"\nProperty address / parcel: "+v("f_addr")+"\nLives there: "+r("f_live")+"\n\nWhat I want to accomplish:\n"+v("f_goal")+"\n\nWhat I have already learned:\n"+v("f_learned")+"\n\nDocuments I have: "+docs+"\nBest time to meet: "+r("f_time")+"\n";window.location.href="mailto:"+u+"?subject="+encodeURIComponent("Feasibility review request: "+v("f_addr"))+"&body="+encodeURIComponent(body)})})();</script>
 </body></html>
